@@ -9,7 +9,7 @@
     "build": "nuxt build",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
-    "generate:prod": "cross-env NUXT_PUBLIC_SITE_URL=https://www.conecta.mx nuxt generate",
+    "generate:prod": "cross-env NUXT_PUBLIC_SITE_URL=https://conecta.mx nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "lint": "eslint .",

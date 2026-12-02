@@ -1,6 +1,8 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import tailwindcss from '@tailwindcss/vite'
 
+const siteUrl = process.env.NUXT_PUBLIC_SITE_URL?.trim() || 'http://localhost:3000'
+
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
@@ -55,7 +57,7 @@ export default defineNuxtConfig({
   i18n: {
     defaultLocale: 'es',
     strategy: 'prefix_except_default',
-    baseUrl: process.env.NUXT_PUBLIC_SITE_URL || 'http://localhost:3000',
+    baseUrl: siteUrl,
     locales: [
       { code: 'es', language: 'es-MX', name: 'Español', file: 'es.json' },
       { code: 'en', language: 'en-US', name: 'English', file: 'en.json' },
@@ -70,7 +72,7 @@ export default defineNuxtConfig({
   // @nuxtjs/seo: sitemap, robots, og-image, schema.org.
   // robots: indexable solo con NODE_ENV=production (default del módulo).
   site: {
-    url: process.env.NUXT_PUBLIC_SITE_URL || 'http://localhost:3000',
+    url: siteUrl,
     name: 'Conecta',
   },
 
@@ -115,6 +117,21 @@ export default defineNuxtConfig({
     compilerOptions: {
       // Swiper Element se usa como web component (<swiper-container>, <swiper-slide>)
       isCustomElement: (tag) => tag.startsWith('swiper-'),
+    },
+  },
+
+  hooks: {
+    'nitro:config'(config) {
+      if (!config.static) return
+
+      const url = URL.parse(siteUrl)
+      const hostname = url?.hostname.replace(/\.$/, '')
+      const isLoopback = hostname === 'localhost' || hostname?.endsWith('.localhost')
+        || hostname === '[::1]' || /^127(?:\.\d+){3}$/.test(hostname ?? '')
+
+      if (!url || url.protocol !== 'https:' || isLoopback || url.username || url.password || url.search || url.hash) {
+        throw new Error('Define NUXT_PUBLIC_SITE_URL con la URL HTTPS pública del despliegue antes de generar el sitio.')
+      }
     },
   },
 

@@ -25,13 +25,14 @@ Landing page construida con **Nuxt 4**. Base configurada con el estándar visual
 npm run dev        # desarrollo (http://localhost:3000)
 npm run build      # build SSR
 npm run generate   # sitio estático (.output/public)
+npm run generate:prod # sitio comercial para Hostinger (https://conecta.mx)
 npm run preview    # previsualizar build
 npm run lint       # eslint (lint:fix para autocorregir)
 ```
 
 ## Configuración
 
-Copiar `.env.example` a `.env`. En producción es obligatorio definir `NUXT_PUBLIC_SITE_URL` (canonical, sitemap, hreflang).
+Copiar `.env.example` a `.env` para desarrollo. La generación estática exige una URL pública HTTPS en `NUXT_PUBLIC_SITE_URL` para canonical, sitemap y hreflang. El comando `generate:prod` configura `https://conecta.mx` para Hostinger. El flujo de GitHub Pages proporciona su propia URL.
 
 ## Notas
 
